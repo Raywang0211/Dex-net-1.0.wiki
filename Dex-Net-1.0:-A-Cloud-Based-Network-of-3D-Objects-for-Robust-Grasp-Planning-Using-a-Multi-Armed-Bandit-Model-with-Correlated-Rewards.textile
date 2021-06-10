@@ -1,0 +1,26 @@
+Dex-Net 1.0: A Cloud-Based Network of 3D Objects for Robust Grasp Planning Using a Multi-Armed Bandit Model with Correlated Rewards
+***
+
+論文來自公開的官方網站裡面同時也包含了source code、database有需要可以自由取用
+<pre><code>https://berkeleyautomation.github.io/dex-net/#dexnet_1</code></pre>
+
+隨著科技的進步機器人也逐漸離不開我們的生活，其中最重要的除了現在最流行的人工智慧之外，機器手臂的抓取也是很重要的一個部分。
+本篇論文就是結合傳統的演算法以及時下流行的CNN來達到機器手臂抓去的這個目標。
+
+本篇論文筆記主要紀錄與 Dex-net 1.0 相關的資訊，不會去探討太多的related work
+***
+Introduction <主要貢獻>
+本篇論文主要的貢獻在於提出一個基於Multi-Armed Bandit(MAB)的方法來加速機器手臂判定抓取點，並且透過Continuous Correlated Beta Processes(CCBPs)的方法來估測事前的置信度分布(belief distribution)。
+為了達到這個目標Dex-net 1.0 研究團隊也同時收集了10000種不重複的網格3D物件，這些物件通常是日常生活中會碰到的物體(槌子、噴嘴、夾子等等的)，以及250萬個平行夾爪，且每個物件都有經過至少250次的抓取實驗並且記錄力閉合成功的機率(probability of force closure)，力閉合成功機率換句話說就是夾取成功的機率，且這個機率是有考慮到一些外在干擾(物件角度、夾爪角度以及物體摩擦力係數)。
+
+Related work
+這個章節主要介紹一些相關的研究，作者把所有的研究分成3個部分
+* 一般的 grasp planning:找到最佳的grasp point，該點達到force closure 或是 最加品質矩陣(quality metric)。force closure以及quality metric 都是評斷夾取點好壞的標準，也是機器手臂夾取時很重要的依據。夾取的過程中要考慮到的擾動因素(bounded perturbations)包含了物件放置角度、夾爪角度以及摩擦係數，在過去透過statistical sampling來解決這樣的擾動問題。從一些研究中發現透過robust metrics來評斷夾取的好壞比起過去使用wrech space metric 還要更好。
+※wrech metric: 一個矩陣其中包含力矩(moment= m_a=r_a*f_a)以及力(f_a)，組合而成一個垂直的矩陣 wrench= F_a=[m_a  f_a]
+* synthesizing grasps(綜合抓取):從影像或是點雲資料庫中學習已經受到標註樣本的statistic model。
+* actively sampling grasps(動態取樣抓取):也是透過資料庫來建構抓取品質的統計模型
+這三個部分的抓取都會受到擺放物體角度、夾主夾主、摩擦力的影響。
+
+
+
+
