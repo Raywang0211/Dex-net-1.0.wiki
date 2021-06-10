@@ -21,6 +21,8 @@ Related work
 * actively sampling grasps(動態取樣抓取):也是透過資料庫來建構抓取品質的統計模型
 這三個部分的抓取都會受到擺放物體角度、夾主夾主、摩擦力的影響。
 
+Definitions and problem statement
+本論文所有的3D模型都透過signed distance function(sdf)來表示，
 
 
 
